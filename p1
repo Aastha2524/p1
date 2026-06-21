@@ -1,21 +1,18 @@
 pipeline {
     agent any
 
-    tools {
-        maven 'Maven3'   // Make sure Maven is configured in Jenkins tools
-    }
-
     stages {
 
         stage('Checkout') {
             steps {
-                git branch: 'main', url: 'https://github.com/cmritsarada/exp6.git'
+                git branch: 'master',
+                    url: 'https://github.com/Aastha2524/practice_devops.git'
             }
         }
 
-        stage('Clean & Build') {
+        stage('Build') {
             steps {
-                sh 'mvn clean package -DskipTests'
+                sh 'mvn clean package'
             }
         }
 
@@ -25,19 +22,5 @@ pipeline {
             }
         }
 
-        stage('Archive Artifacts') {
-            steps {
-                archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
-            }
-        }
-    }
-
-    post {
-        success {
-            echo 'Build successful 🎉'
-        }
-        failure {
-            echo 'Build failed ❌'
-        }
     }
 }
